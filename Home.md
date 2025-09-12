@@ -219,6 +219,18 @@ class DiemthiModel extends Model
 ## User story 9: ORM(Object–Relational Mapping)
 ### I. What is it?
 #### 1. Định nghĩa
-Là kỹ thuật ánh xạ bảng trong cơ sở dữ liệu quan hệ thành class, giúp thao tác dữ liệu bằng cú pháp hướng đối tượng thay vì viết SQL thuần.
+Là kỹ thuật ánh xạ bảng trong cơ sở dữ liệu quan hệ thành class, 
+
+Class (Model) - Table (Database) Mapping 
+
+#### 2.Code
+```
+php artisan key:generate
+php artisan migrate
+php artisan db:seed
+
+```
+
+giúp thao tác dữ liệu bằng cú pháp hướng đối tượng thay vì viết SQL thuần.
 
 ## User story 10: CRUD
