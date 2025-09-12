@@ -155,7 +155,7 @@ Diemthi.blade.php
 * Diemthi.blade.php
 <img width="429" height="296" alt="image" src="https://github.com/user-attachments/assets/5599aec9-48a2-4884-bc45-4aa1b874966b" />
 
-#Sprint 4: ORM
+# Sprint 4: ORM
 ## User story 8: Model
 ### I. What it is?
 #### 1. Định nghĩa
