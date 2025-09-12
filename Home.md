@@ -224,12 +224,41 @@ Là kỹ thuật ánh xạ bảng trong cơ sở dữ liệu quan hệ thành cl
 Class (Model) - Table (Database) Mapping 
 
 #### 2.Code
+
+
 ```
 php artisan key:generate
 php artisan migrate
 php artisan db:seed
 
 ```
+
+1. Student Model
+Class Student extends Model {
+
+}
+
+```
+php artisan key:generate
+```
+2. students_table
+
+php artisan make:migration create_students_table
+
+2 methods:
++ up 
++ down
+```
+php artisan migrate
+```
+
+3. cho du lieu vao trong DatabaseSeeder
+
+tiếp đến
+```
+php artisan db:seed
+```
+
 
 giúp thao tác dữ liệu bằng cú pháp hướng đối tượng thay vì viết SQL thuần.
 
