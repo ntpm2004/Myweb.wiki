@@ -299,5 +299,6 @@ Student::Create(
 
 
 giúp thao tác dữ liệu bằng cú pháp hướng đối tượng thay vì viết SQL thuần.
-
+#### Review
+![alt](https://github.com/ntpm2004/Myweb/blob/main/demo/ORM.png)
 ## User story 10: CRUD
