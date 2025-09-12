@@ -100,7 +100,79 @@ class StudentController extends Controller
 View trong Laravel là tệp giao diện (HTML/Blade) dùng để hiển thị dữ liệu và nội dung ra màn hình cho người dùng.
 ### II. Code
 Student.blade.php
+``` php
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sinh viên</title>
+</head>
+<body>
+    <h1>Danh sách sinh viên</h1>
+    <ul>
+        @foreach($students as $st)
+            <li>{{ $st['name'] }} – Tuổi: {{ $st['age'] }}</li>
+        @endforeach
+    </ul>
+</body>
+</html>
+```
 Diemthi.blade.php
-### III. Ảnh 
+```php
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bảng điểm thi</title>
+</head>
+<body>
+    <h1>Bảng điểm thi</h1>
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Sinh viên</th>
+                <th>Môn học</th>
+                <th>Điểm</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($marks as $mk)
+                <tr>
+                    <td>{{ $mk['student'] }}</td>
+                    <td>{{ $mk['subject'] }}</td>
+                    <td>{{ $mk['score'] }}</td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+</body>
+</html>
+```
+### III. Review
 Student.blade.php
+<img width="490" height="225" alt="image" src="https://github.com/user-attachments/assets/d9ae1faa-ff9a-476a-a601-0b9f59101882" />
+
 Diemthi.blade.php
+
+#Sprint 4: ORM
+## User story 8: Model
+### I. What it is?
+#### 1. Định nghĩa
+Model là lớp (class) hoặc thành phần đại diện cho dữ liệu và các quy tắc xử lý dữ liệu trong hệ thống.
+Nó chịu trách nhiệm làm việc với cơ sở dữ liệu hoặc nguồn dữ liệu khác (API, file…).
+#### 2. Vai trò
+* Quản lý dữ liệu của ứng dụng.
+* Giao tiếp với CSDL: đọc, ghi, cập nhật, xóa bản ghi.
+* Định nghĩa mối quan hệ giữa các bảng dữ liệu (quan hệ 1-1, 1-n, n-n).
+* Chứa business logic (quy tắc nghiệp vụ) liên quan đến dữ liệu.
+#### 3. Đặc điểm
+* Tách biệt hoàn toàn với giao diện (View) và điều khiển (Controller).
+* Giúp ứng dụng dễ bảo trì, mở rộng và tái sử dụng.
+* Dữ liệu và logic xử lý nằm tập trung trong Model, giúp Controller nhẹ hơn.
+### 4. Code
+### II. Create Model liên quan
+### III. Review
+
+## User story 9: ORM
+
+## User story 10: CRUD
