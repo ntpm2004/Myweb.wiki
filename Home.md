@@ -219,10 +219,10 @@ class DiemthiModel extends Model
 ## User story 9: ORM(Object–Relational Mapping)
 ### I. What is it?
 #### 1. Định nghĩa
-Là kỹ thuật ánh xạ bảng trong cơ sở dữ liệu quan hệ thành class, 
+* Là kỹ thuật ánh xạ bảng trong cơ sở dữ liệu quan hệ thành class: Class (Model) - Table (Database) Mapping 
 
-Class (Model) - Table (Database) Mapping 
-
+* Giúp thao tác dữ liệu bằng cú pháp hướng đối tượng thay vì viết SQL thuần:
+<img width="916" height="133" alt="image" src="https://github.com/user-attachments/assets/f5f29f8d-ee19-455b-a644-b485e381a832" />
 #### 2.Code
 
 
@@ -296,9 +296,15 @@ Student::Create(
         );
 
 ```
-
-
-giúp thao tác dữ liệu bằng cú pháp hướng đối tượng thay vì viết SQL thuần.
 #### Review
 ![alt](https://github.com/ntpm2004/Myweb/blob/main/demo/ORM.png)
 ## User story 10: CRUD
+### 1. Định nghĩa
+Là viết tắt của 4 thao tác cơ bản khi làm việc với cơ sở dữ liệu hoặc một hệ thống lưu trữ dữ liệu.
+* C - Create
+* R - Read
+* U - Update
+* D - Delete
+### 2. Read
+Read StudentController
+
