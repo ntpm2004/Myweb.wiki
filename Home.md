@@ -245,9 +245,26 @@ php artisan key:generate
 
 php artisan make:migration create_students_table
 
+
+```
+public function up(): void
+    {
+        Schema::create('cups', function (Blueprint $table) {
+            $table->id();
+            $table->timestamps();
+            $table ->string('name');
+            $table -> string('describe');
+        });
+    }
+```
 2 methods:
 + up 
 + down
+
+
+
+
+
 ```
 php artisan migrate
 ```
@@ -257,6 +274,27 @@ php artisan migrate
 tiếp đến
 ```
 php artisan db:seed
+```
+
+Data:
+```
+Student::Create(
+            [
+                'studentID' => 's01',
+                'studentName' => 'Nguyen Mai',
+                'studentAddress' => 'Hanoi',
+
+
+            ],
+            [
+                'studentID' => 's02',
+                'studentName' => 'Tran Van',
+                'studentAddress' => 'Ho Chi Minh',
+
+
+            ]
+        );
+
 ```
 
 
