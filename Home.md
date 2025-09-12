@@ -149,17 +149,19 @@ Diemthi.blade.php
 </html>
 ```
 ### III. Review
-Student.blade.php
+* Student.blade.php
 <img width="490" height="225" alt="image" src="https://github.com/user-attachments/assets/d9ae1faa-ff9a-476a-a601-0b9f59101882" />
 
-Diemthi.blade.php
+* Diemthi.blade.php
+<img width="429" height="296" alt="image" src="https://github.com/user-attachments/assets/5599aec9-48a2-4884-bc45-4aa1b874966b" />
 
 #Sprint 4: ORM
 ## User story 8: Model
 ### I. What it is?
 #### 1. Định nghĩa
 Model là lớp (class) hoặc thành phần đại diện cho dữ liệu và các quy tắc xử lý dữ liệu trong hệ thống.
-Nó chịu trách nhiệm làm việc với cơ sở dữ liệu hoặc nguồn dữ liệu khác (API, file…).
+Nó chịu trách nhiệm làm việc với cơ sở dữ liệu hoặc nguồn dữ liệu khác (API, file…). Đại diện cho 1 bảng trong cơ sở dữ liệu và tương tác với các bảng dữ liệu đó với phương thức Eloquent /EF / Hiberate/ Manual.
+<img width="691" height="275" alt="image" src="https://github.com/user-attachments/assets/8cfae61e-3c6b-444a-b3bc-e25482109264" />
 #### 2. Vai trò
 * Quản lý dữ liệu của ứng dụng.
 * Giao tiếp với CSDL: đọc, ghi, cập nhật, xóa bản ghi.
