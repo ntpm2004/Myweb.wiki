@@ -161,7 +161,7 @@ Diemthi.blade.php
 #### 1. Định nghĩa
 Model là lớp (class) hoặc thành phần đại diện cho dữ liệu và các quy tắc xử lý dữ liệu trong hệ thống.
 Nó chịu trách nhiệm làm việc với cơ sở dữ liệu hoặc nguồn dữ liệu khác (API, file…). Đại diện cho 1 bảng trong cơ sở dữ liệu và tương tác với các bảng dữ liệu đó với phương thức Eloquent /EF / Hiberate/ Manual.
-<img width="691" height="275" alt="image" src="https://github.com/user-attachments/assets/8cfae61e-3c6b-444a-b3bc-e25482109264" />
+<img width="705" height="228" alt="image" src="https://github.com/user-attachments/assets/16e84a7a-da8b-4ae6-9822-046e469e1e62" />
 #### 2. Vai trò
 * Quản lý dữ liệu của ứng dụng.
 * Giao tiếp với CSDL: đọc, ghi, cập nhật, xóa bản ghi.
@@ -171,10 +171,54 @@ Nó chịu trách nhiệm làm việc với cơ sở dữ liệu hoặc nguồn 
 * Tách biệt hoàn toàn với giao diện (View) và điều khiển (Controller).
 * Giúp ứng dụng dễ bảo trì, mở rộng và tái sử dụng.
 * Dữ liệu và logic xử lý nằm tập trung trong Model, giúp Controller nhẹ hơn.
-### 4. Code
-### II. Create Model liên quan
-### III. Review
+### II. Code
+* StudentModel.php
+php artisan make:model StudentModel
+```php
+<?php
 
-## User story 9: ORM
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class StudentModel extends Model
+{
+    protected $table = 'students';
+    protected $primaryKey = 'id';
+    public $fillable = [
+        'name',
+        'age',
+    ];
+}
+```
+* DiemthiModel.php
+php artisan make:model DiemthiModel
+```php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class DiemthiModel extends Model
+{
+    protected $table = 'diemthi';
+    protected $primaryKey = 'id';
+    public $fillable = [
+        'student_id',
+        'subject',
+        'score',
+    ];
+
+    public function student()
+    {
+        return $this->belongsTo(StudentModel::class, 'student_id');
+    }
+}
+```
+## User story 9: ORM(Object–Relational Mapping)
+### I. What is it?
+#### 1. Định nghĩa
+Là kỹ thuật ánh xạ bảng trong cơ sở dữ liệu quan hệ thành class, giúp thao tác dữ liệu bằng cú pháp hướng đối tượng thay vì viết SQL thuần.
 
 ## User story 10: CRUD
