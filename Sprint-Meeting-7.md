@@ -7,7 +7,7 @@ Dùng để truy xuất dữ liệu từ máy chủ mà không làm tha
 ### II. Code
 
 ### III. Demo
-<img width="1909" height="184" alt="image" src="https://github.com/user-attachments/assets/e6f506c2-0bc9-4267-9849-df4e2d18e0c5" />
+<img width="1910" height="196" alt="image" src="https://github.com/user-attachments/assets/16e0c4cb-8093-4273-bf62-ab382cd7f370" />
 
 
 ## User story 15: Restful API (Post)
