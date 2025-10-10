@@ -5,9 +5,15 @@
 Dùng để truy xuất dữ liệu từ máy chủ mà không làm thay đổi dữ liệu trên server. Không có body trong request và dữ liệu thường được trả về dạng JSON hoặc XML.
 
 ### II. Code
-
+```
+ public function index()
+    {
+        $students = StudentModel::all();
+        return response()->json($students);
+    }
+```
 ### III. Demo
-<img width="1910" height="196" alt="image" src="https://github.com/user-attachments/assets/16e0c4cb-8093-4273-bf62-ab382cd7f370" />
+<img width="1907" height="109" alt="image" src="https://github.com/user-attachments/assets/7b4b2ef8-af5e-4f00-afca-c862f91d00e2" />
 
 
 ## User story 15: Restful API (Post)
