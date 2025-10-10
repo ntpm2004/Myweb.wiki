@@ -4,6 +4,12 @@
 ### I. Định nghĩa:
 Dùng để truy xuất dữ liệu từ máy chủ mà không làm thay đổi dữ liệu trên server. Không có body trong request và dữ liệu thường được trả về dạng JSON hoặc XML.
 
+### II. Code
+
+### III. Demo
+<img width="1909" height="184" alt="image" src="https://github.com/user-attachments/assets/e6f506c2-0bc9-4267-9849-df4e2d18e0c5" />
+
+
 ## User story 15: Restful API (Post)
 ### I. Định nghĩa:
 Phương thức này tạo thêm dữ liệu trên máy chủ và gửi dữ liệu từ client qua server thông qua request body.
