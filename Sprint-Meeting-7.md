@@ -1,4 +1,3 @@
-# Sprint Meeting 7
 
 ## User story 14: Restful API (Get)
 ### I. Định nghĩa:
