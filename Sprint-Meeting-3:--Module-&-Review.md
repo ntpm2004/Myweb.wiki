@@ -12,31 +12,8 @@ Routing là một quy tắc được thiết lập trong ứng dụng để xác
 ### I. Định nghĩa:
 Là nơi chứa các hàm dùng để xử lý yêu cầu từ người dùng. Nó nhận request → xử lý (có thể gọi Model để lấy dữ liệu) → trả kết quả (thường là View hoặc JSON) cho trình duyệt. Controller là “cầu nối” giữa dữ liệu (Model) và giao diện (View), giúp tách riêng logic điều khiển khỏi dữ liệu và giao diện để ứng dụng dễ bảo trì.
 ### II. Code
+
 StudentController.php
-```php
-<?php
-
-namespace App\Http\Controllers;
-
-use Illuminate\Http\Request;
-
-class DiemThiController extends Controller
-{
-    public function index()
-    {
-        $marks = [
-            ['student_id' => 1, 'subject' => 'Toán',  'score' => 8],
-            ['student_id' => 1, 'subject' => 'Văn',   'score' => 7],
-            ['student_id' => 2, 'subject' => 'Toán',  'score' => 9],
-            ['student_id' => 3, 'subject' => 'Anh',   'score' => 8],
-        ];
-
-        return view('Diemthi', compact('marks'));
-    }
-}
-```
-
-DiemthiController.php
 ```php
 <?php
 
@@ -81,37 +58,7 @@ Student.blade.php
 </body>
 </html>
 ```
-Diemthi.blade.php
-```php
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>Bảng điểm thi</title>
-</head>
-<body>
-    <h1>Bảng điểm thi</h1>
-    <table border="1" cellpadding="5">
-        <thead>
-            <tr>
-                <th>Sinh viên</th>
-                <th>Môn học</th>
-                <th>Điểm</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($marks as $mk)
-                <tr>
-                    <td>{{ $mk['student'] }}</td>
-                    <td>{{ $mk['subject'] }}</td>
-                    <td>{{ $mk['score'] }}</td>
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
-</body>
-</html>
-```
+
 ### III. Review
 * Student.blade.php
 <img width="490" height="225" alt="image" src="https://github.com/user-attachments/assets/d9ae1faa-ff9a-476a-a601-0b9f59101882" />
