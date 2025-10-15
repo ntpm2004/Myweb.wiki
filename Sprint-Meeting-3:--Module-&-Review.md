@@ -4,9 +4,27 @@
 Routing là một quy tắc được thiết lập trong ứng dụng để xác định cách hệ thống xử lý một yêu cầu HTTP dựa trên đường dẫn (URL) và phương thức (GET, POST, PUT, DELETE, ...). 
 #### Mục đích:
 Điều khiển/ định tuyến bộ điều khiển (Controller) thực hiện gửi dữ liệu (Model) ra bộ hiển thị (View).
-<img width="547" height="330" alt="image" src="https://github.com/user-attachments/assets/ca0accc3-d7ce-4378-9c1b-29c8bbc2d9ec" />
+![Route demo](https://raw.githubusercontent.com/ntpm2004/Myweb/main/demo/route.png)
+
 ## II. Code
-<img width="587" height="158" alt="image" src="https://github.com/user-attachments/assets/036f977c-1ab4-4881-9869-beeed0d0c0fa" />
+```php
+<?php
+
+use App\Http\Controllers\DiemThiController;
+use App\Http\Controllers\StudentController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\apiController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/test', function () {
+    return view('test');
+});
+
+Route::get('students', [StudentController::class, 'displayStudent']);
+```
 
 ## User story 6: Controllers(Hàm điều khiển).
 ### I. Định nghĩa:
@@ -62,6 +80,3 @@ Student.blade.php
 ### III. Review
 * Student.blade.php
 <img width="490" height="225" alt="image" src="https://github.com/user-attachments/assets/d9ae1faa-ff9a-476a-a601-0b9f59101882" />
-
-* Diemthi.blade.php
-<img width="429" height="296" alt="image" src="https://github.com/user-attachments/assets/5599aec9-48a2-4884-bc45-4aa1b874966b" />
