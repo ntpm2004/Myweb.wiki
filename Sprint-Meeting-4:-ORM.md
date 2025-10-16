@@ -218,9 +218,12 @@ public function deleteStudent($id)
 Route::delete('/students/{id}', [StudentController::class, 'deleteStudent']);
 ```
 ### 6.Review
+
 #### Create
 <img width="1916" height="909" alt="image" src="https://github.com/user-attachments/assets/fd2c4b45-c4b9-441c-958f-289f61cfaa55" />
+
 #### Read + Update
 <img width="1919" height="907" alt="image" src="https://github.com/user-attachments/assets/a2d61462-a57d-461f-ac59-a17961abfbb6" />
+
 #### Delete
 <img width="1910" height="913" alt="image" src="https://github.com/user-attachments/assets/04c50eb8-ad38-4ac8-bc92-0e781972cf84" />
