@@ -3,7 +3,7 @@
 #### 1. Định nghĩa
 Model là lớp (class) hoặc thành phần đại diện cho dữ liệu và các quy tắc xử lý dữ liệu trong hệ thống.
 Nó chịu trách nhiệm làm việc với cơ sở dữ liệu hoặc nguồn dữ liệu khác (API, file…). Đại diện cho 1 bảng trong cơ sở dữ liệu và tương tác với các bảng dữ liệu đó với phương thức Eloquent /EF / Hiberate/ Manual.
-<img width="705" height="228" alt="image" src="https://github.com/user-attachments/assets/16e84a7a-da8b-4ae6-9822-046e469e1e62" />
+<img width="374" height="241" alt="image" src="https://github.com/user-attachments/assets/04c20b19-11de-4b41-9400-7081e7dff5df" />
 #### 2. Vai trò
 * Quản lý dữ liệu của ứng dụng.
 * Giao tiếp với CSDL: đọc, ghi, cập nhật, xóa bản ghi.
@@ -22,42 +22,19 @@ php artisan make:model StudentModel
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+use Illuminate\Notifications\Notifiable;
 
 class StudentModel extends Model
 {
+    use HasFactory, Notifiable;
     protected $table = 'students';
-    protected $primaryKey = 'id';
-    public $fillable = [
-        'name',
-        'age',
-    ];
+
+    protected $fillable = ['name', 'age', 'class'];
 }
 ```
-* DiemthiModel.php
-php artisan make:model DiemthiModel
-```php
-<?php
 
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Model;
-
-class DiemthiModel extends Model
-{
-    protected $table = 'diemthi';
-    protected $primaryKey = 'id';
-    public $fillable = [
-        'student_id',
-        'subject',
-        'score',
-    ];
-
-    public function student()
-    {
-        return $this->belongsTo(StudentModel::class, 'student_id');
-    }
-}
-```
 ## User story 9: ORM(Object–Relational Mapping)
 ### I. What is it?
 #### 1. Định nghĩa
@@ -120,23 +97,22 @@ php artisan db:seed
 
 Data:
 ```
-Student::Create(
-            [
-                'studentID' => 's01',
-                'studentName' => 'Nguyen Mai',
-                'studentAddress' => 'Hanoi',
+<?php
 
+namespace Database\Seeders;
 
-            ],
-            [
-                'studentID' => 's02',
-                'studentName' => 'Tran Van',
-                'studentAddress' => 'Ho Chi Minh',
+use Illuminate\Database\Seeder;
+use App\Models\StudentModel;
 
-
-            ]
-        );
-
+class StudentSeeder extends Seeder
+{
+    public function run(): void
+    {
+        StudentModel::create(['name' => 'Ninh Mai', 'age' => 20, 'class' => 'CNTT_1']);
+        StudentModel::create(['name' => 'Hong Duong', 'age' => 21, 'class' => 'CNTT_5']);
+        StudentModel::create(['name' => 'Dang Nhung', 'age' => 20, 'class' => 'CNTT_2']);
+    }
+}
 ```
 #### Review
 ![alt](https://github.com/ntpm2004/Myweb/blob/main/demo/ORM.png)
@@ -147,5 +123,104 @@ Là viết tắt của 4 thao tác cơ bản khi làm việc với cơ s�
 * R - Read
 * U - Update
 * D - Delete
-### 2. Read
-Read StudentController
+<img width="561" height="140" alt="image" src="https://github.com/user-attachments/assets/f869ed2c-6920-4f92-9234-0581b6dad6fc" />
+### 2. Create
+#### Code
+
+```php
+public function create()
+    {
+        return view('add_student');
+    }
+
+    public function store(Request $request)
+    {
+        StudentModel::create([
+            'name' => $request->input('name'),
+            'age' => $request->input('age'),
+            'class' => $request->input('class'),
+        ]);
+
+        return redirect('students')->with('success', 'Đã thêm học sinh mới thành công!');
+    }
+```
+#### Route
+
+```php
+Route::get('students/add', [StudentController::class, 'create']);
+Route::post('students/store', [StudentController::class, 'store']);
+```
+### 3. Read
+#### Code
+
+```php
+public function read($id)
+    {
+        $student = StudentModel::find($id);
+
+        if (!$student) {
+            return redirect()->back()->with('error', 'Không tìm thấy sinh viên!');
+        }
+
+        return view('student_detail', compact('student'));
+    }
+```
+
+#### Route 
+
+```php
+Route::get('/students/{id}', [StudentController::class, 'read']);
+```
+### 4. Update
+#### Code
+
+```php
+public function saveStudent(Request $request)
+    {
+        $id = $request->input('id');
+        $name = $request->input('name');
+        $age = $request->input('age');
+        $class = $request->input('class');
+
+        $student = StudentModel::findOrFail($id);
+
+        $student->update([
+            'name' => $name,
+            'age' => $age,
+            'class' => $class,
+        ]);
+
+        $students = StudentModel::all();
+        return view('student', compact('students'));
+    }
+```
+#### Route
+
+```php
+Route::post('/students/save', [StudentController::class, 'saveStudent']);
+```
+### 5. Delete
+#### Code
+
+```php
+public function deleteStudent($id)
+    {
+        $student = StudentModel::findOrFail($id);
+        $student->delete();
+
+        $students = StudentModel::all();
+        return view('student', compact('students'));
+    }
+```
+#### Route
+
+```php
+Route::delete('/students/{id}', [StudentController::class, 'deleteStudent']);
+```
+### 6.Review
+#### Create
+<img width="1916" height="909" alt="image" src="https://github.com/user-attachments/assets/fd2c4b45-c4b9-441c-958f-289f61cfaa55" />
+#### Read + Update
+<img width="1919" height="907" alt="image" src="https://github.com/user-attachments/assets/a2d61462-a57d-461f-ac59-a17961abfbb6" />
+#### Delete
+<img width="1910" height="913" alt="image" src="https://github.com/user-attachments/assets/04c50eb8-ad38-4ac8-bc92-0e781972cf84" />
