@@ -45,7 +45,9 @@ class StudentModel extends Model
 * Là kỹ thuật ánh xạ bảng trong cơ sở dữ liệu quan hệ thành class: Class (Model) - Table (Database) Mapping 
 
 * Giúp thao tác dữ liệu bằng cú pháp hướng đối tượng thay vì viết SQL thuần:
+
 <img width="916" height="133" alt="image" src="https://github.com/user-attachments/assets/f5f29f8d-ee19-455b-a644-b485e381a832" />
+
 #### 2.Code
 
 
