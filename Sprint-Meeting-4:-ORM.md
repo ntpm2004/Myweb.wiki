@@ -3,6 +3,7 @@
 #### 1. Định nghĩa
 Model là lớp (class) hoặc thành phần đại diện cho dữ liệu và các quy tắc xử lý dữ liệu trong hệ thống.
 Nó chịu trách nhiệm làm việc với cơ sở dữ liệu hoặc nguồn dữ liệu khác (API, file…). Đại diện cho 1 bảng trong cơ sở dữ liệu và tương tác với các bảng dữ liệu đó với phương thức Eloquent /EF / Hiberate/ Manual.
+
 <img width="374" height="241" alt="image" src="https://github.com/user-attachments/assets/04c20b19-11de-4b41-9400-7081e7dff5df" />
 #### 2. Vai trò
 * Quản lý dữ liệu của ứng dụng.
