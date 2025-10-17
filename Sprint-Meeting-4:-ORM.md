@@ -130,7 +130,9 @@ Là viết tắt của 4 thao tác cơ bản khi làm việc với cơ s�
 * U - Update
 * D - Delete
 <img width="561" height="140" alt="image" src="https://github.com/user-attachments/assets/f869ed2c-6920-4f92-9234-0581b6dad6fc" />
+
 ### 2. Create
+
 #### Code
 
 ```php
@@ -157,6 +159,7 @@ Route::get('students/add', [StudentController::class, 'create']);
 Route::post('students/store', [StudentController::class, 'store']);
 ```
 ### 3. Read
+
 #### Code
 
 ```php
