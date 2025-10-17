@@ -5,15 +5,18 @@ Model là lớp (class) hoặc thành phần đại diện cho dữ liệu và c
 Nó chịu trách nhiệm làm việc với cơ sở dữ liệu hoặc nguồn dữ liệu khác (API, file…). Đại diện cho 1 bảng trong cơ sở dữ liệu và tương tác với các bảng dữ liệu đó với phương thức Eloquent /EF / Hiberate/ Manual.
 
 <img width="374" height="241" alt="image" src="https://github.com/user-attachments/assets/04c20b19-11de-4b41-9400-7081e7dff5df" />
+
 #### 2. Vai trò
 * Quản lý dữ liệu của ứng dụng.
 * Giao tiếp với CSDL: đọc, ghi, cập nhật, xóa bản ghi.
 * Định nghĩa mối quan hệ giữa các bảng dữ liệu (quan hệ 1-1, 1-n, n-n).
 * Chứa business logic (quy tắc nghiệp vụ) liên quan đến dữ liệu.
+
 #### 3. Đặc điểm
 * Tách biệt hoàn toàn với giao diện (View) và điều khiển (Controller).
 * Giúp ứng dụng dễ bảo trì, mở rộng và tái sử dụng.
 * Dữ liệu và logic xử lý nằm tập trung trong Model, giúp Controller nhẹ hơn.
+
 ### II. Code
 * StudentModel.php
 php artisan make:model StudentModel
